@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartMkt by Miller - Nigeria</title>
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="top-row">
+            <div class="logo">
+                Smart<span>Mkt</span><small>with Miller</small>
+            </div>
+            <div class="menu-icon" onclick="toggleMenu()">
+                ☰
+            </div>
+        </div>
+        <div class="sub">
+            <span>Shopping made easy and secure</span>
+        </div>
+    </header>
+
+    <div class="side-menu" id="sideMenu">
+	<div id="the-x">
+        <h3>Menu</h3>
+		<p id="but" onclick="toggleMenu()">X</p>
+		</div>
+        <a href="#all" onclick="toggleMenu()">▦ Categories</a>
+        <a href="#support" onclick="toggleMenu()">💬 Contact</a>
+        <button onclick="toggleMenu()">Close Menu</button>
+    </div>
+
+    <div class="hero">
+        <div class="hero-text">
+            <span class="tag"> DIGITAL MARKETPLACE</span>
+            <h1>Buy Cheap Shoes, Clothes & More </h1>
+            <p>
+                Quality products from best sellers near you.
+            </p>
+            <button><a href="#all">Shop Now →</a></button>
+        </div>
+    </div>
+
+
+    <div class="trust">
+        <div>
+            <span>🛡️</span>Bridging the gap between trusted sellers and buyers
+        </div>
+        <div>
+            <span>🚚</span>Buyers gets access to negotiate with sellers
+        </div>
+        <div>
+            <span>💵</span>Best market price <br>
+            directly from sellers
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="sec-head">
+            <h2>🔥 Hot Deals Near You</h2>
+        </div>
+        <div class="list" id="hotDealsList"></div>
+
+        <div class="sec-head">
+            <h2 id="all">Shop by Category</h2>
+        </div>
+        <div class="cats" id="catBar">
+            <button class="cat active" data-cat="All"><div class="cat-circle">
+                ✨
+            </div>
+                <p>
+                    All
+                </p>
+            </button>
+            <button class="cat" data-cat="Shoes"><div class="cat-circle">
+                👟
+            </div>
+                <p>
+                    Shoes
+                </p>
+            </button>
+            <button class="cat" data-cat="Clothes"><div class="cat-circle">
+                👕
+            </div>
+                <p>
+                    Clothes
+                </p>
+            </button>
+            <button class="cat" data-cat="Accessories"><div class="cat-circle">
+                🎧
+            </div>
+                <p>
+                    Accessories
+                </p>
+            </button>
+            <button class="cat" data-cat="Phones"><div class="cat-circle">
+                📱
+            </div>
+                <p>
+                    Phones
+                </p>
+            </button>
+            <button class="cat" data-cat="Bags"><div class="cat-circle">
+                👜
+            </div>
+                <p>
+                    Bags
+                </p>
+            </button>
+        </div>
+
+        <div class="sec-head">
+            <h2 id="allProductsTitle">All Products</h2><span id="allProductsCount" style="font-size:13px;color:#666;"></span>
+        </div>
+        <div class="list" id="allProductsList"></div>
+
+        <div class="seller-cta">
+            <h3 id="support">Need help?</h3>
+            <p>
+            If you need help,want to give feedbacks or complains,do well to contact me.
+            </p>
+            <button>Chat Support</button>
+        </div>
+    </div>
+
+    <div class="overlay" id="overlay">
+        <div class="modal">
+            <button class="close" onclick="closeModal()">×</button>
+            <img id="mImg" src="" alt="">
+            <h2 id="mName"></h2>
+            <div id="mPrice" style="font-weight:900;color:#0a7a4d;font-size:20px;"></div>
+            <div id="mSeller" style="font-size:13px;color:#666;"></div>
+            <div class="info-box">
+                <b>Product Details</b><br><span id="mDesc"></span>
+            </div>
+            <div class="info-box">
+                <b>Delivery</b><br>Seller would contact you after placing the order for you to discuss delivery and final price.
+            </div>
+			<input type="text" id="cusName" placeholder="Your full name">
+			<input type="tel" id="cusPhone" placeholder="Phone Number">	
+			<p>
+		Note* : IF seller does not deliver as requested or product is fake, do well to contact me so I can take necessary actions.
+		</p>
+            <a href="#" class="big-chat" id="mChat">Order</a>
+        </div>
+    </div>
+
+    <script>
+        const products = [{
+            name: "Men's Running Sneakers (White/Red)",
+            price: "₦18,500",
+            old: "₦25,000",
+            img: "https://via.placeholder.com/400x400",
+            seller: "All Fashion Store",
+            rating: "⭐ 4.8 (124) • Lagos",
+            category: "Shoes",
+            desc: "Size: 40-45 • Colour: White/Red • Material: Breathable mesh • Condition: Brand New"
+        },
+            {
+                name: "Oversize Hoodie - Black (Unisex)",
+                price: "₦9,800",
+                old: "₦14,000",
+                img: "https://via.placeholder.com/400x400",
+                seller: "Bodija Fashion Hub",
+                rating: "⭐ 4.7 (89) • Ibadan",
+                category: "Clothes",
+                desc: "Size: M-XXL • Colour: Black • Material: Thick cotton • Unisex"
+            },
+            {
+                name: "Oraimo FreePods Pro - ANC Earbuds",
+                price: "₦6,500",
+                old: "₦9,500",
+                img: "https://via.placeholder.com/400x400",
+                seller: "TechHub Dugbe",
+                rating: "⭐ 4.9 (203) • Ibadan",
+                category: "Accessories",
+                desc: "Battery: 24hrs with case • Bluetooth 5.3 • ANC • Colour: Black"
+            },
+            {
+                name: "Wireless Bluetooth Speaker",
+                price: "₦11,000",
+                old: "₦15,000",
+                img: "https://via.placeholder.com/400x400",
+                seller: "TechHub Dugbe",
+                rating: "⭐ 4.8 (56) • Ibadan",
+                category: "Accessories",
+                desc: "Battery: 12hrs • Bluetooth 5.0 • Waterproof • Colour: Black"
+            },
+            {
+                name: "Mini Leather Bag",
+                price: "₦15,000",
+                old: "₦19,000",
+                img: "https://via.placeholder.com/400x400",
+                seller: "Luxe Bags",
+                rating: "⭐ 4.6 (72) • Abuja",
+                category: "Bags",
+                desc: "Size: Mini • Colour: Brown • Material: Leather • Brand New"
+            },
+            {
+                name: "iPhone 11 - 128GB (Used)",
+                price: "₦185,000",
+                old: "₦210,000",
+                img: "https://via.placeholder.com/400x400",
+                seller: "Phone Hub",
+                rating: "⭐ 4.9 (310) • Lagos",
+                category: "Phones",
+                desc: "Storage: 128GB • Battery: 88% • Condition: Neatly Used • With Charger"
+            }];
+        const hotDeals = products.slice(0, 3);
+        function cardHTML(p) {
+            const realIndex = products.indexOf(p);
+            return `<div class="card" onclick="openModal(${realIndex})"><img src="${p.img}"><div class="card-info"><div class="seller" id="sell">${p.seller}</div><h3 id="name">${p.name}</h3><div class="stars" id="star">${p.rating}</div><div class="price-row"><span class="price">${p.price}</span><span class="old">${p.old}</span></div><button class="view-btn">View Details →</button></div></div>`;
+        }
+        function renderHotDeals() {
+            document.getElementById('hotDealsList').innerHTML = hotDeals.map(p => cardHTML(p)).join('');
+        }
+        let currentCat = "All";
+        function renderAllProducts() {
+            let list = products;
+            if (currentCat !== "All") list = products.filter(p => p.category === currentCat);
+            document.getElementById('allProductsTitle').innerText = currentCat === "All" ? "All Products": currentCat;
+            document.getElementById('allProductsCount').innerText = list.length + " items";
+            const el = document.getElementById('allProductsList');
+            el.innerHTML = list.length === 0 ? "<p style='text-align:center;padding:20px;color:#666;'>No products in this category yet.</p>": list.map(p => cardHTML(p)).join('');
+        }
+        renderHotDeals(); renderAllProducts();
+        document.querySelectorAll('.cat').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.cat').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                currentCat = btn.getAttribute('data-cat');
+                renderAllProducts();
+                document.getElementById('allProductsList').scrollIntoView({
+                    behavior: 'smooth', block: 'start'
+                });
+            });
+        });
+        function toggleMenu() {
+            document.getElementById('sideMenu').classList.toggle('active');
+        }
+        function openModal(i) {
+            const p = products[i];
+            document.getElementById('mImg').src = p.img;
+            document.getElementById('mName').innerText = p.name;
+            document.getElementById('mPrice').innerText = p.price + "  (was " + p.old + ")";
+            document.getElementById('mSeller').innerText = p.seller + " • " + p.rating;
+            document.getElementById('mDesc').innerText = p.desc;
+            document.getElementById('mChat').href = `https://wa.me/2340000000000?text=Hi, I want ${p.name} - ${p.price} on SmartMkt`;
+            document.getElementById('overlay').classList.add('active');
+        }
+        function closeModal() {
+            document.getElementById('overlay').classList.remove('active');
+        }
+        document.getElementById('overlay').addEventListener('click', (e) => {
+            if (e.target.id === 'overlay') closeModal();
+        });
+    </script>
+
+</body>
+</html>
